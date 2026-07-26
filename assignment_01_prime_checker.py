@@ -35,3 +35,19 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+def is_Prime(number):
+    # Check if the number is less than 2
+    if number < 2:
+        return False
+    # Check for factors from 2 to the square root of the number
+    for divisor in range(2, int(number**0.5) + 1):
+        if number % divisor == 0:
+            return False
+    return True
+
+if __name__ == "__main__":
+    num = int(input("Enter a number: "))
+    if is_Prime(num):
+        print(f"{num} is a prime number.")
+    else:
+        print(f"{num} is NOT a prime number.")
