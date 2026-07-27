@@ -60,3 +60,127 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+
+def read_positive_integer(prompt):
+    while True:
+        try:
+            value = int(input(prompt))
+            if value <= 0:
+                print("Please enter a positive integer.")
+                continue
+            return value
+        except ValueError:
+            print("Invalid input. Please enter a positive integer.")
+
+
+def read_matrix(rows, cols):
+    matrix = []
+    for row_index in range(rows):
+        while True:
+            row_input = input(f"Enter row {row_index + 1}: ")
+            row_values = row_input.strip().split()
+            if len(row_values) != cols:
+                print(f"Please enter exactly {cols} values.")
+                continue
+            try:
+                row = [int(value) if value.lstrip("- ").replace(".", "", 1).isdigit() else float(value) for value in row_values]
+                matrix.append(row)
+                break
+            except ValueError:
+                print("Invalid input. Please enter numeric values only.")
+    return matrix
+
+
+def print_matrix(matrix):
+    for row in matrix:
+        print(" ".join(f"{value:>5}" for value in row))
+
+
+def transpose_matrix(matrix):
+    rows = len(matrix)
+    cols = len(matrix[0]) if rows > 0 else 0
+    result = []
+    for col_index in range(cols):
+        new_row = []
+        for row_index in range(rows):
+            new_row.append(matrix[row_index][col_index])
+        result.append(new_row)
+    return result
+
+
+def add_matrices(matrix_a, matrix_b):
+    rows = len(matrix_a)
+    cols = len(matrix_a[0]) if rows > 0 else 0
+    result = []
+    for row_index in range(rows):
+        row = []
+        for col_index in range(cols):
+            row.append(matrix_a[row_index][col_index] + matrix_b[row_index][col_index])
+        result.append(row)
+    return result
+
+
+def multiply_matrices(matrix_a, matrix_b):
+    rows_a = len(matrix_a)
+    cols_a = len(matrix_a[0]) if rows_a > 0 else 0
+    cols_b = len(matrix_b[0]) if matrix_b else 0
+    result = []
+    for i in range(rows_a):
+        row = []
+        for j in range(cols_b):
+            total = 0
+            for k in range(cols_a):
+                total += matrix_a[i][k] * matrix_b[k][j]
+            row.append(total)
+        result.append(row)
+    return result
+
+
+def main():
+    print("PART A — Transpose a Matrix")
+    rows = read_positive_integer("Enter number of rows: ")
+    cols = read_positive_integer("Enter number of columns: ")
+    matrix = read_matrix(rows, cols)
+    print("\nOriginal Matrix:")
+    print_matrix(matrix)
+    print("\nTransposed Matrix:")
+    print_matrix(transpose_matrix(matrix))
+
+    print("\nPART B — Add Two Matrices")
+    rows1 = read_positive_integer("Enter number of rows for matrix 1: ")
+    cols1 = read_positive_integer("Enter number of columns for matrix 1: ")
+    matrix1 = read_matrix(rows1, cols1)
+    rows2 = read_positive_integer("Enter number of rows for matrix 2: ")
+    cols2 = read_positive_integer("Enter number of columns for matrix 2: ")
+    if rows2 != rows1 or cols2 != cols1:
+        print("Error: both matrices must have the same dimensions for addition.")
+        return
+    matrix2 = read_matrix(rows2, cols2)
+    print("\nMatrix 1:")
+    print_matrix(matrix1)
+    print("\nMatrix 2:")
+    print_matrix(matrix2)
+    print("\nSum of matrices:")
+    print_matrix(add_matrices(matrix1, matrix2))
+
+    print("\nPART C — Multiply Two Matrices")
+    rows_a = read_positive_integer("Enter number of rows for matrix A: ")
+    cols_a = read_positive_integer("Enter number of columns for matrix A: ")
+    matrix_a = read_matrix(rows_a, cols_a)
+    rows_b = read_positive_integer("Enter number of rows for matrix B: ")
+    cols_b = read_positive_integer("Enter number of columns for matrix B: ")
+    if rows_b != cols_a:
+        print("Error: number of columns in A must equal number of rows in B for multiplication.")
+        return
+    matrix_b = read_matrix(rows_b, cols_b)
+    print("\nMatrix A:")
+    print_matrix(matrix_a)
+    print("\nMatrix B:")
+    print_matrix(matrix_b)
+    print("\nProduct A × B:")
+    print_matrix(multiply_matrices(matrix_a, matrix_b))
+
+
+if __name__ == "__main__":
+    main()
+
