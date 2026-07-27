@@ -79,3 +79,69 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+
+def show_menu():
+    print("=============================")
+    print("     TO-DO LIST MENU")
+    print("=============================")
+    print("1. Add task")
+    print("2. View tasks")
+    print("3. Delete task")
+    print("4. Quit")
+
+
+def add_item(todo_list):
+    item = input("Enter task: ").strip()
+    if item:
+        todo_list.append(item)
+        print(f'Task added: "{item}"')
+    else:
+        print("No task entered. Task was not added.")
+
+
+def view_items(todo_list):
+    if not todo_list:
+        print("Your task list is empty.")
+        return
+    print("Your Tasks:")
+    for idx, item in enumerate(todo_list, start=1):
+        print(f"{idx}. {item}")
+
+
+def remove_item(todo_list):
+    if not todo_list:
+        print("There are no tasks to delete.")
+        return
+    view_items(todo_list)
+    try:
+        num = int(input("Enter task number to delete: "))
+        if 1 <= num <= len(todo_list):
+            removed = todo_list.pop(num - 1)
+            print(f'Task "{removed}" has been removed.')
+        else:
+            print("Error: invalid task number.")
+    except ValueError:
+        print("Error: please enter a valid integer.")
+
+
+def main():
+    items = []
+    while True:
+        show_menu()
+        opt = input("Enter your choice (1-4): ").strip()
+        if opt == "1":
+            add_item(items)
+        elif opt == "2":
+            view_items(items)
+        elif opt == "3":
+            remove_item(items)
+        elif opt == "4":
+            print("Goodbye!")
+            break
+        else:
+            print("Invalid choice. Please enter a number from 1 to 4.")
+        print()
+
+
+if __name__ == "__main__":
+    main()
