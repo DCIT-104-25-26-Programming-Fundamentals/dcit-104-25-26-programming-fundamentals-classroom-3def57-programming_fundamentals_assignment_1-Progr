@@ -56,54 +56,41 @@
 # =============================================================================
 
 
-def generate_single_table(number):
-    return [f"{number}  x  {i}  =  {number * i}" for i in range(1, 13)]
-
-
-def generate_tables_to_n(n):
-    return [(number, generate_single_table(number)) for number in range(1, n + 1)]
-
-
-def read_positive_integer(prompt):
-    try:
-        value = int(input(prompt))
-        if value <= 0:
-            return None
-        return value
-    except ValueError:
-        return None
-
-
-def part_a():
-    number = read_positive_integer("Enter a number: ")
-    if number is None:
-        print("Error: invalid input. Please enter a positive integer.")
-        return
-    print(f"Multiplication Table for {number}:")
-    for line in generate_single_table(number):
-        print(line)
-
-
-def part_b():
-    n = read_positive_integer("Enter a number for tables from 1 to N: ")
-    if n is None:
-        print("Error: invalid input. Please enter a positive integer.")
-        return
-    tables = generate_tables_to_n(n)
-    for index, (number, lines) in enumerate(tables):
-        print(f"Multiplication Table for {number}:")
-        for line in lines:
-            print(line)
-        if index < len(tables) - 1:
-            print("---------------------------")
+def make_table(num):
+    return [f"{num} x {i} = {num * i}" for i in range(1, 13)]
 
 
 def main():
-    part_a()
+    try:
+        num = int(input("Enter a number: "))
+        if num <= 0:
+            print("Error: invalid input. Please enter a positive integer.")
+            return
+    except ValueError:
+        print("Error: invalid input. Please enter a positive integer.")
+        return
+
+    print(f"Multiplication Table for {num}:")
+    for line in make_table(num):
+        print(line)
+
     print()
-    part_b()
+    try:
+        limit = int(input("Enter a number for tables from 1 to N: "))
+        if limit <= 0:
+            print("Error: invalid input. Please enter a positive integer.")
+            return
+    except ValueError:
+        print("Error: invalid input. Please enter a positive integer.")
+        return
+
+    for n in range(1, limit + 1):
+        print(f"Multiplication Table for {n}:")
+        for line in make_table(n):
+            print(line)
+        if n < limit:
+            print("---------------------------")
 
 
 if __name__ == "__main__":
     main()
-
