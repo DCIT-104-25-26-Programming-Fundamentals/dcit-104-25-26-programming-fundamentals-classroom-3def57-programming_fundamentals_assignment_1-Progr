@@ -90,3 +90,107 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+def show_menu():
+    print("===============================")
+    print("   STUDENT RECORD SYSTEM MENU")
+    print("===============================")
+    print("1. Add student")
+    print("2. Display all students")
+    print("3. Calculate average score")
+    print("4. Quit")
+
+
+def add_student(records):
+    name = input("Student name: ").strip()
+    if not name:
+        print("Error: name cannot be empty.")
+        return
+
+    s_id = input("Student ID: ").strip()
+    if not s_id:
+        print("Error: ID cannot be empty.")
+        return
+
+    for s in records:
+        if s["id"] == s_id:
+            print("Error: a student with that ID already exists.")
+            return
+
+    try:
+        count = int(input("How many scores? "))
+        if count <= 0:
+            print("Error: please enter a positive integer for the number of scores.")
+            return
+    except ValueError:
+        print("Error: please enter a positive integer for the number of scores.")
+        return
+
+    pts = []
+    for i in range(1, count + 1):
+        while True:
+            try:
+                score = float(input(f"Enter score {i}: "))
+                pts.append(score)
+                break
+            except ValueError:
+                print("Invalid input. Please enter a numeric score.")
+
+    records.append({"name": name, "id": s_id, "scores": pts})
+    print(f'Student "{name}" added successfully.')
+
+
+def display_students(records):
+    if not records:
+        print("No students have been added yet.")
+        return
+
+    print("--------------------------------------------------")
+    print(f"{'Name':<15} {'ID':<12} {'Scores':<20} {'Average'}")
+    print("--------------------------------------------------")
+    for s in records:
+        scores_str = ", ".join(str(int(sc)) if sc.is_integer() else str(sc) for sc in s["scores"])
+        avg = sum(s["scores"]) / len(s["scores"]) if s["scores"] else 0
+        print(f"{s['name']:<15} {s['id']:<12} {scores_str:<20} {avg:.2f}")
+    print("--------------------------------------------------")
+
+
+def calculate_average(records):
+    s_id = input("Enter student ID: ").strip()
+    if not s_id:
+        print("Error: ID cannot be empty.")
+        return
+
+    for s in records:
+        if s["id"] == s_id:
+            if not s["scores"]:
+                print(f"{s['name']} has no scores recorded.")
+                return
+            avg = sum(s["scores"]) / len(s["scores"])
+            print(f"{s['name']}'s average score: {avg:.2f}")
+            return
+
+    print("Error: student ID not found.")
+
+
+def main():
+    records = []
+    while True:
+        show_menu()
+        choice = input("Enter your choice (1-4): ").strip()
+        if choice == "1":
+            add_student(records)
+        elif choice == "2":
+            display_students(records)
+        elif choice == "3":
+            calculate_average(records)
+        elif choice == "4":
+            print("Goodbye!")
+            break
+        else:
+            print("Invalid choice. Please enter a number from 1 to 4.")
+        print()
+
+
+if __name__ == "__main__":
+    main()
+
