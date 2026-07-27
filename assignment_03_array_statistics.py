@@ -39,3 +39,74 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+def calculate_sum(nums):
+    total = 0
+    for n in nums:
+        total += n
+    return total
+
+
+def calculate_average(nums):
+    if not nums:
+        return 0
+    return calculate_sum(nums) / len(nums)
+
+
+def calculate_maximum(nums):
+    if not nums:
+        return None
+    hi = nums[0]
+    for n in nums:
+        if n > hi:
+            hi = n
+    return hi
+
+
+def calculate_minimum(nums):
+    if not nums:
+        return None
+    lo = nums[0]
+    for n in nums:
+        if n < lo:
+            lo = n
+    return lo
+
+
+def main():
+    try:
+        count = int(input("How many numbers? "))
+    except ValueError:
+        print("Error: invalid number of elements.")
+        return
+
+    if count <= 0:
+        print("Error: number of elements must be a positive integer.")
+        return
+
+    numbers = []
+    for i in range(1, count + 1):
+        while True:
+            try:
+                val = float(input(f"Enter number {i}: "))
+                # Convert to int if it's a whole number (e.g. 5.0 -> 5)
+                if val.is_integer():
+                    val = int(val)
+                numbers.append(val)
+                break
+            except ValueError:
+                print("Invalid input, please enter a valid number.")
+
+    total = calculate_sum(numbers)
+    avg = calculate_average(numbers)
+    hi = calculate_maximum(numbers)
+    lo = calculate_minimum(numbers)
+
+    print("\nResults:")
+    print(f"Sum:     {total}")
+    print(f"Average: {avg}")
+    print(f"Maximum: {hi}")
+    print(f"Minimum: {lo}")
+
+
+if __name__ == "__main__":
+    main()
