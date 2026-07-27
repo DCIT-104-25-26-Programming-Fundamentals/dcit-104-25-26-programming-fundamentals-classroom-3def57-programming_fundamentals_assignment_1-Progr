@@ -49,3 +49,81 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+def print_fibonacci(n):
+    """Print the first N terms of the Fibonacci sequence using a loop."""
+    if n <= 0:
+        print("Error: Number of terms must be a positive integer.")
+        return
+
+    a, b = 0, 1
+    sequence = []
+
+    for i in range(n):
+        sequence.append(str(a))
+        a, b = b, a + b
+
+    print("Fibonacci sequence:", " ".join(sequence))
+
+
+def is_fibonacci(number):
+    """Return True if number is a Fibonacci number, otherwise False.
+    Uses a loop to generate terms until we reach or pass the number.
+    """
+    if number < 0:
+        return False
+
+    a, b = 0, 1
+    while a < number:
+        a, b = b, a + b
+
+    return a == number
+
+
+def part_a():
+    """Part A — Print the First N Terms"""
+    print("=" * 50)
+    print("PART A — Print the First N Terms")
+    print("=" * 50)
+
+    n = int(input("How many terms? "))
+    print_fibonacci(n)
+    print()
+
+
+def part_b():
+    """Part B — Check if a Number Belongs to the Sequence"""
+    print("=" * 50)
+    print("PART B — Check if a Number Belongs to the Sequence")
+    print("=" * 50)
+
+    number = int(input("Enter a number to check: "))
+
+    if is_fibonacci(number):
+        print(f"{number} is a Fibonacci number.")
+    else:
+        print(f"{number} is NOT a Fibonacci number.")
+    print()
+
+
+def main():
+    print("Fibonacci Sequence Generator")
+    print("1. Print first N terms")
+    print("2. Check if a number is Fibonacci")
+    print("3. Run both parts")
+    choice = input("\nChoose an option (1-3): ").strip()
+
+    if choice == "1":
+        part_a()
+    elif choice == "2":
+        part_b()
+    elif choice == "3":
+        part_a()
+        part_b()
+    else:
+        print("Invalid choice. Running both parts by default.\n")
+        part_a()
+        part_b()
+
+
+if __name__ == "__main__":
+    main()

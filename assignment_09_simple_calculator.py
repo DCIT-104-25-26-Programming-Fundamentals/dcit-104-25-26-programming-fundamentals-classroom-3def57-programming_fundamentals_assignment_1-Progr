@@ -68,3 +68,109 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+def display_menu():
+    """Prints the calculator menu to the console."""
+    print("\n============================")
+    print("     SIMPLE CALCULATOR")
+    print("============================")
+    print("1. Addition")
+    print("2. Subtraction")
+    print("3. Multiplication")
+    print("4. Division")
+    print("5. Modulus")
+    print("6. Exponentiation")
+    print("7. Quit")
+
+
+def add(num1, num2):
+    """Performs addition and returns the result."""
+    return num1 + num2
+
+
+def subtract(num1, num2):
+    """Performs subtraction and returns the result."""
+    return num1 - num2
+
+
+def multiply(num1, num2):
+    """Performs multiplication and returns the result."""
+    return num1 * num2
+
+
+def divide(num1, num2):
+    """Performs division, handles zero division, and rounds to 2 decimal places."""
+    if num2 == 0:
+        return "Error: Cannot divide by zero."
+    return round(num1 / num2, 2)
+
+
+def modulus(num1, num2):
+    """Performs modulus operation and handles division by zero."""
+    if num2 == 0:
+        return "Error: Cannot divide by zero."
+    return num1 % num2
+
+
+def exponentiate(num1, num2):
+    """Performs exponentiation and returns the result."""
+    return num1 ** num2
+
+
+def get_numbers():
+    """Helper function to safely collect two float inputs from the user."""
+    try:
+        num1 = float(input("Enter first number : "))
+        num2 = float(input("Enter second number: "))
+        return num1, num2
+    except ValueError:
+        print("Error: Invalid numeric input.")
+        return None, None
+
+
+def main():
+    """Main application loop managing application flow."""
+    while True:
+        display_menu()
+        choice = input("Select an operation (1-7): ").strip()
+        print()  # Adds clean vertical space in console
+        
+        if choice == "7":
+            print("Goodbye!")
+            break
+            
+        if choice in ["1", "2", "3", "4", "5", "6"]:
+            n1, n2 = get_numbers()
+            if n1 is None or n2 is None:
+                continue  # Skip to the next loop iteration if input was invalid
+                
+            if choice == "1":
+                res = add(n1, n2)
+                print(f"Result: {n1} + {n2} = {res}")
+            elif choice == "2":
+                res = subtract(n1, n2)
+                print(f"Result: {n1} - {n2} = {res}")
+            elif choice == "3":
+                res = multiply(n1, n2)
+                print(f"Result: {n1} * {n2} = {res}")
+            elif choice == "4":
+                res = divide(n1, n2)
+                if isinstance(res, str):  # Checks if an error string was returned
+                    print(res)
+                else:
+                    print(f"Result: {n1} / {n2} = {res}")
+            elif choice == "5":
+                res = modulus(n1, n2)
+                if isinstance(res, str):
+                    print(res)
+                else:
+                    print(f"Result: {n1} % {n2} = {res}")
+            elif choice == "6":
+                res = exponentiate(n1, n2)
+                print(f"Result: {n1} ** {n2} = {res}")
+        else:
+            print("Invalid choice! Please enter a number between 1 and 7.")
+
+
+# Run the application
+if __name__ == "__main__":
+    main()

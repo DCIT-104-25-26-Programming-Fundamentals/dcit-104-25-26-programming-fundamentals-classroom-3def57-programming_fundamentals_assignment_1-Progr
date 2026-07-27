@@ -55,3 +55,74 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+def print_single_table(number):
+    #Print the multiplication table for a single number from 1 to 12.
+    print(f"Multiplication Table for {number}:")
+    for i in range(1, 13):
+        print(f"{number}  x  {i:2}  =  {number * i}")
+
+
+def print_tables_up_to_n(n):
+    #Print multiplication tables for every number from 1 to N.
+    for num in range(1, n + 1):
+        print_single_table(num)
+        if num < n:  # separator between tables, not after the last one
+            print("---------------------------")
+
+
+def part_a():
+    #Part A — Single Table
+    print("=" * 50)
+    print("PART A — Single Table")
+    print("=" * 50)
+
+    number = int(input("Enter a number: "))
+
+    if number <= 0:
+        print("Error: Number must be a positive integer.")
+        return
+
+    print()
+    print_single_table(number)
+    print()
+
+
+def part_b():
+    #Part B — Tables from 1 to N
+    print("=" * 50)
+    print("PART B — Tables from 1 to N")
+    print("=" * 50)
+
+    n = int(input("Enter a number N: "))
+
+    if n <= 0:
+        print("Error: N must be a positive integer.")
+        return
+
+    print()
+    print_tables_up_to_n(n)
+    print()
+
+
+def main():
+    print("Multiplication Table Generator")
+    print("1. Single table (Part A)")
+    print("2. Tables from 1 to N (Part B)")
+    print("3. Run both parts")
+    choice = input("\nChoose an option (1-3): ").strip()
+
+    if choice == "1":
+        part_a()
+    elif choice == "2":
+        part_b()
+    elif choice == "3":
+        part_a()
+        part_b()
+    else:
+        print("Invalid choice. Running both parts by default.\n")
+        part_a()
+        part_b()
+
+
+if __name__ == "__main__":
+    main()
