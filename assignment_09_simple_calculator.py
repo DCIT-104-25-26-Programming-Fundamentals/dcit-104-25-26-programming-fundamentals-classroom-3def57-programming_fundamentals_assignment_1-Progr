@@ -68,3 +68,108 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+
+def add(x, y):
+    return x + y
+
+
+def sub(x, y):
+    return x - y
+
+
+def mul(x, y):
+    return x * y
+
+
+def div(x, y):
+    return None if y == 0 else x / y
+
+
+def mod(x, y):
+    return None if y == 0 else x % y
+
+
+def power(x, y):
+    return x ** y
+
+
+def show_menu():
+    print("=============================")
+    print("     SIMPLE CALCULATOR")
+    print("=============================")
+    print("1. Addition")
+    print("2. Subtraction")
+    print("3. Multiplication")
+    print("4. Division")
+    print("5. Modulus")
+    print("6. Exponentiation")
+    print("7. Quit")
+
+
+def get_inputs():
+    try:
+        x = float(input("Enter first number: "))
+    except ValueError:
+        print("Error: invalid number.")
+        return None, None
+
+    try:
+        y = float(input("Enter second number: "))
+    except ValueError:
+        print("Error: invalid number.")
+        return None, None
+
+    return x, y
+
+
+def main():
+    while True:
+        show_menu()
+        opt = input("Select an operation (1-7): ").strip()
+
+        if opt == "7":
+            print("Goodbye!")
+            break
+
+        if opt not in {"1", "2", "3", "4", "5", "6"}:
+            print("Invalid choice. Please enter a number from 1 to 7.")
+            print()
+            continue
+
+        x, y = get_inputs()
+        if x is None or y is None:
+            print()
+            continue
+
+        if opt == "1":
+            ans, op = add(x, y), "+"
+        elif opt == "2":
+            ans, op = sub(x, y), "-"
+        elif opt == "3":
+            ans, op = mul(x, y), "*"
+        elif opt == "4":
+            ans, op = div(x, y), "/"
+            if ans is None:
+                print("Error: Cannot divide by zero.")
+                print()
+                continue
+            ans = round(ans, 2)
+        elif opt == "5":
+            ans, op = mod(x, y), "%"
+            if ans is None:
+                print("Error: Cannot divide by zero.")
+                print()
+                continue
+        elif opt == "6":
+            ans, op = power(x, y), "**"
+
+        if opt != "4" and isinstance(ans, float) and ans.is_integer():
+            ans = int(ans)
+
+        print(f"Result: {x} {op} {y} = {ans}")
+        print()
+
+
+if __name__ == "__main__":
+    main()
+
