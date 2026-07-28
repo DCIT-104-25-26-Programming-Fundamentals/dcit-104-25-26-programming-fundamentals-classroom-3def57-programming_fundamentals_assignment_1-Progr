@@ -69,6 +69,8 @@ def add(a, b):
     """
     Add two numbers.
     
+
+    
     Args:
         a: First number
         b: Second number
@@ -124,6 +126,8 @@ def divide(a, b):
         return None
     
     return round(a / b, 2)
+
+
 
 
 def modulus(a, b):

@@ -60,6 +60,8 @@ def print_fibonacci_sequence(n):
     if n <= 0:
         print("Error: Please enter a positive integer.")
         return False
+
+
     
     # Generate the first n Fibonacci numbers
     sequence = []

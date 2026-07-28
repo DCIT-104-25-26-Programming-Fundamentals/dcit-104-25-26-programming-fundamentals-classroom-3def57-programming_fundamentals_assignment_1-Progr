@@ -74,5 +74,7 @@ if __name__ == "__main__":
         print(f"{num} is a prime number.")
     else:
         print(f"{num} is NOT a prime number.")
+
+
 # =============================================================================
 

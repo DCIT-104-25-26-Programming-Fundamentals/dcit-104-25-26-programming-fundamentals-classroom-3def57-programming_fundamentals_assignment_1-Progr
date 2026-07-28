@@ -100,6 +100,9 @@ def find_minimum(numbers):
     return min_value
 
 
+
+
+
 # Main block
 if __name__ == "__main__":
     # Get the number of values from the user
@@ -131,5 +134,7 @@ if __name__ == "__main__":
     
     except ValueError:
         print("Error: Please enter valid numbers.")
+
+        
 # =============================================================================
 

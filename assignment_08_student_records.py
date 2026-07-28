@@ -91,6 +91,7 @@ def add_student(students):
     """
     Add a new student record to the system.
     
+    
     Args:
         students: The list of student records (dictionaries)
     """

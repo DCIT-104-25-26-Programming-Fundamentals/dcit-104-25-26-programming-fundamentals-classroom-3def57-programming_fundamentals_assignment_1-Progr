@@ -56,6 +56,7 @@ def print_single_table(n):
     """
     Print the multiplication table for a single number (1 to 12).
     
+    
     Args:
         n: The number for which to generate the multiplication table
         
