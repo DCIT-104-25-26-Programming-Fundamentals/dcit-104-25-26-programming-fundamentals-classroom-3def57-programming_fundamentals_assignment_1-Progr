@@ -49,3 +49,53 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+
+def generate_fibonacci(n):
+    if n <= 0:
+        return []
+    if n == 1:
+        return [0]
+    
+    seq = [0, 1]
+    while len(seq) < n:
+        seq.append(seq[-1] + seq[-2])
+    return seq
+
+
+def is_fibonacci(num):
+    if num < 0:
+        return False
+    a, b = 0, 1
+    while a < num:
+        a, b = b, a + b
+    return a == num
+
+
+def main():
+    try:
+        count = int(input("How many terms? "))
+        if count <= 0:
+            print("Error: N must be a positive integer.")
+            return
+    except ValueError:
+        print("Error: invalid input. Please enter a positive integer.")
+        return
+
+    terms = generate_fibonacci(count)
+    print("Fibonacci sequence:", " ".join(str(x) for x in terms))
+
+    print()
+    try:
+        val = int(input("Enter a number to check: "))
+    except ValueError:
+        print("Error: invalid input. Please enter an integer.")
+        return
+
+    if is_fibonacci(val):
+        print(f"{val} is a Fibonacci number.")
+    else:
+        print(f"{val} is NOT a Fibonacci number.")
+
+
+if __name__ == "__main__":
+    main()

@@ -35,3 +35,20 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+def check_prime(num):
+    if num <= 1:
+        return False
+    else:
+        count = 0
+    for divisor in range(1,num+1):
+        if num % divisor == 0:
+            count = count + 1
+    if count == 2:
+        return True
+    else:
+        return False
+num = int(input("Enter a number:"))
+if check_prime(num):
+    print(f"{num} is a prime number")
+else:
+    print(f"{num} is NOT a prime number")

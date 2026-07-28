@@ -55,3 +55,42 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+
+def make_table(num):
+    return [f"{num} x {i} = {num * i}" for i in range(1, 13)]
+
+
+def main():
+    try:
+        num = int(input("Enter a number: "))
+        if num <= 0:
+            print("Error: invalid input. Please enter a positive integer.")
+            return
+    except ValueError:
+        print("Error: invalid input. Please enter a positive integer.")
+        return
+
+    print(f"Multiplication Table for {num}:")
+    for line in make_table(num):
+        print(line)
+
+    print()
+    try:
+        limit = int(input("Enter a number for tables from 1 to N: "))
+        if limit <= 0:
+            print("Error: invalid input. Please enter a positive integer.")
+            return
+    except ValueError:
+        print("Error: invalid input. Please enter a positive integer.")
+        return
+
+    for n in range(1, limit + 1):
+        print(f"Multiplication Table for {n}:")
+        for line in make_table(n):
+            print(line)
+        if n < limit:
+            print("---------------------------")
+
+
+if __name__ == "__main__":
+    main()

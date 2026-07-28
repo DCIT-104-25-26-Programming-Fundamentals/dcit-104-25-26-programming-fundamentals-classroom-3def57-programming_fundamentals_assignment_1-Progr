@@ -45,3 +45,22 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+def get_grade(score):
+    if score >= 80 and score <= 100:
+        return "A"
+    elif score >= 70 and score < 80:
+        return "B"
+    elif score >= 60 and score < 70:
+        return "C"
+    elif score >= 50 and score < 60:
+        return "D"
+    elif score >= 0 and score < 50:
+        return "F"
+    else:
+        return None
+score = int(input("Enter student score (0-100): "))
+grade = get_grade(score)
+if grade is None:
+    print("Error: Score must be between 0 and 100.")
+else:
+    print(f"Grade: {grade}")
