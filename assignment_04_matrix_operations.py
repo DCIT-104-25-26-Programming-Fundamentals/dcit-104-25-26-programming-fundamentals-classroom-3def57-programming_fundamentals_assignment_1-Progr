@@ -60,3 +60,109 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+
+
+def read_matrix(rows, cols, name="Matrix"):
+    """Read an M x N matrix from the user, one row per line."""
+    print(f"\nEnter {name} ({rows} rows x {cols} columns):")
+    matrix = []
+    for i in range(rows):
+        while True:
+            row_input = input(f"Enter row {i + 1}: ").split()
+            row = [float(val) for val in row_input]
+            if len(row) != cols:
+                print(f"Please enter exactly {cols} numbers.")
+                continue
+            matrix.append(row)
+            break
+    return matrix
+
+
+def display_matrix(matrix, title="Matrix"):
+    """Display a matrix in a neat, aligned grid."""
+    print(f"\n{title}:")
+    for row in matrix:
+        print("  ".join(f"{val:g}" for val in row))
+
+
+def transpose_matrix(matrix):
+    """Return the transpose of a matrix using nested loops."""
+    rows = len(matrix)
+    cols = len(matrix[0])
+    result = [[0] * rows for _ in range(cols)]
+    for i in range(rows):
+        for j in range(cols):
+            result[j][i] = matrix[i][j]
+    return result
+
+
+def add_matrices(matrix_a, matrix_b):
+    """Return the element-wise sum of two same-sized matrices."""
+    rows = len(matrix_a)
+    cols = len(matrix_a[0])
+    result = [[0] * cols for _ in range(rows)]
+    for i in range(rows):
+        for j in range(cols):
+            result[i][j] = matrix_a[i][j] + matrix_b[i][j]
+    return result
+
+
+def multiply_matrices(matrix_a, matrix_b):
+    """Return the matrix product A x B using nested loops."""
+    m = len(matrix_a)          # rows of A
+    n = len(matrix_a[0])       # cols of A / rows of B
+    p = len(matrix_b[0])       # cols of B
+    result = [[0] * p for _ in range(m)]
+    for i in range(m):
+        for j in range(p):
+            total = 0
+            for k in range(n):
+                total += matrix_a[i][k] * matrix_b[k][j]
+            result[i][j] = total
+    return result
+
+
+def part_a_transpose():
+    print("\n--- PART A: Transpose a Matrix ---")
+    rows = int(input("Enter number of rows: "))
+    cols = int(input("Enter number of columns: "))
+    matrix = read_matrix(rows, cols, "the matrix")
+    display_matrix(matrix, "Original Matrix")
+    transposed = transpose_matrix(matrix)
+    display_matrix(transposed, "Transposed Matrix")
+
+
+def part_b_add():
+    print("\n--- PART B: Add Two Matrices ---")
+    rows = int(input("Enter number of rows: "))
+    cols = int(input("Enter number of columns: "))
+    matrix_a = read_matrix(rows, cols, "Matrix A")
+    matrix_b = read_matrix(rows, cols, "Matrix B")
+    display_matrix(matrix_a, "Matrix A")
+    display_matrix(matrix_b, "Matrix B")
+    result = add_matrices(matrix_a, matrix_b)
+    display_matrix(result, "Sum (A + B)")
+
+
+def part_c_multiply():
+    print("\n--- PART C: Multiply Two Matrices ---")
+    m = int(input("Enter rows of Matrix A: "))
+    n = int(input("Enter columns of Matrix A (= rows of Matrix B): "))
+    p = int(input("Enter columns of Matrix B: "))
+    matrix_a = read_matrix(m, n, "Matrix A")
+    matrix_b = read_matrix(n, p, "Matrix B")
+    display_matrix(matrix_a, "Matrix A")
+    display_matrix(matrix_b, "Matrix B")
+    result = multiply_matrices(matrix_a, matrix_b)
+    display_matrix(result, "Product (A x B)")
+
+
+def main():
+    part_a_transpose()
+    part_b_add()
+    part_c_multiply()
+
+
+if __name__ == "__main__":
+    main()
+
