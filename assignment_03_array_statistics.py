@@ -39,3 +39,52 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+def calculate_sum(numbers):
+    total = 0
+    for num in numbers:
+        total += num
+    return total
+
+def calculate_average(numbers):
+    if len(numbers) == 0:
+        return 0
+    return calculate_sum(numbers) / len(numbers)
+
+def find_max(numbers):
+    if len(numbers) == 0:
+        return None
+    max_num = numbers[0]
+    for num in numbers:
+        if num > max_num:
+            max_num = num
+    return max_num
+
+def find_min(numbers):
+    if len(numbers) == 0:
+        return None
+    min_num = numbers[0]
+    for num in numbers:
+        if num < min_num:
+            min_num = num
+    return min_num
+
+if __name__ == "__main__":
+    n = int(input("How many numbers: "))
+
+    if n <= 0:
+        print("Please enter a positive integer.")
+    else:
+        numbers = []
+        for i in range(n):
+            value = int(input(f"Enter a number {i+1}: "))
+            numbers.append(value)
+
+        total = calculate_sum(numbers)
+        average = calculate_average(numbers)
+        maximum = find_max(numbers)
+        minimum = find_min(numbers)
+
+    print(f"Sum: {total}")
+    print(f"Average: {average}")
+    print(f"Maximum: {maximum}")
+    print(f"Minimum: {minimum}")
