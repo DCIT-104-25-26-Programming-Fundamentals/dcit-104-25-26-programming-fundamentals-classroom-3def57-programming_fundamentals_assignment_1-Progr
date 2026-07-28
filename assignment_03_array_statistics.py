@@ -39,3 +39,37 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+
+def calculate_sum(numbers):
+    return sum(numbers)
+
+def calculate_average(numbers):
+    return sum(numbers) / len(numbers)
+def find_max(numbers):
+    max_num = numbers[0]
+    for n in numbers:
+        if n > max_num:
+            max_num = n
+    return max_num
+def find_min(numbers):
+    min_num = numbers[0]
+    for n in numbers:
+        if n < min_num:
+            min_num = n
+    return min_num
+
+n = int(input("How many numbers do you want to enter? "))
+
+numbers = []
+
+for i in range(n):
+    num = float(input(f"Enter number {i + 1}: "))
+    numbers.append(num)
+
+print("\nStatistics")
+print("----------")
+print("Numbers:", numbers)
+print("Sum:", calculate_sum(numbers))
+print("Average:", calculate_average(numbers))
+print("Largest:", find_max(numbers))
+print("Smallest:", find_min(numbers))

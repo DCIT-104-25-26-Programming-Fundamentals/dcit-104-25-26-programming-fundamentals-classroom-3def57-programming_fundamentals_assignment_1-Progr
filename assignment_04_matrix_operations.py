@@ -60,3 +60,55 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+def read_matrix(rows, cols):
+    matrix = []
+    print(f"Enter the elements of the {rows} x {cols} matrix row by row:")
+    for i in range(rows):
+        row = []
+        for j in range(cols):
+            value = int(input(f"Enter element at row {i + 1}, column {j + 1}: "))
+            row.append(value)
+        matrix.append(row)
+    return matrix
+def display_matrix(matrix):
+    for row in matrix:
+        print(" ".join(f"{val:5}" for val in row))
+def transpose_matrix(matrix):
+    rows = len(matrix)
+    cols = len(matrix[0]) if rows > 0 else 0
+    transposed = []
+    for j in range(cols):
+        new_row = []
+        for i in range(rows):
+            new_row.append(matrix[i][j])
+        transposed.append(new_row)
+    return transposed
+def add_matrices(matrix_a, matrix_b):
+    rows = len(matrix_a)
+    cols = len(matrix_a[0]) if rows > 0 else 0
+    result = []
+    for i in range(rows):
+        new_row = []
+        for j in range(cols):
+            new_row.append(matrix_a[i][j] + matrix_b[i][j])
+        result.append(new_row)
+    return result
+def multiply_matrices(matrix_a, matrix_b):
+    rows_a = len(matrix_a)
+    cols_a = len(matrix_a[0]) if rows_a > 0 else 0
+    rows_b = len(matrix_b)
+    cols_b = len(matrix_b[0]) if rows_b > 0 else 0
+
+    if cols_a != rows_b:
+        raise ValueError("Number of columns in A must equal number of rows in B.")
+
+    result = []
+    for i in range(rows_a):
+        new_row = []
+        for j in range(cols_b):
+            sum_product = 0
+            for k in range(cols_a):
+                sum_product += matrix_a[i][k] * matrix_b[k][j]
+            new_row.append(sum_product)
+        result.append(new_row)
+    return result
