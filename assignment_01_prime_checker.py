@@ -35,3 +35,30 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+# Pseudocode
+# n % i== 0; if i= 1 and i= n (Mathematical prime number condition)
+# n % i == 0 if i !=1 and i !=n; (n=0,1,2,3...) 
+# 10 % 2 ==0
+# 10 % 10 ==0 
+# n must be greater than 2.
+# i must not be 0
+#for i in range(2,x):
+
+#Prime Checker function
+def is_prime(x):
+    #numbers less than 2 are ignored as they cannot be prime numbers.
+    if x < 2: 
+        print(f"{x} cannot be a prime number.")
+        return
+    else:
+        # numbers not passing the condition are checked with prime number condition.
+        for i in range(2,x):
+          if x % i ==0:
+            return f"{x} is NOT a prime number."
+        return f"{x} is prime number." # numbers that do not satisfy above conditions are thus prime numbers.
+        
+
+
+
+    
+    
