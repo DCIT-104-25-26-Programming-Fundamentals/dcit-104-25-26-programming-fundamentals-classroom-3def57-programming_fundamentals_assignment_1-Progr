@@ -55,3 +55,40 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+def generate_table(number):
+    """Generates the multiplication table for a given number from 1 to 12."""
+    print(f"\nMultiplication Table for {number}:")
+
+    for i in range(1, 13):
+        print(f"{number}  x  {i}  =  {number * i}")
+
+
+def generate_tables(n):
+    """Generates multiplication tables from 1 to N."""
+    for number in range(1, n + 1):
+        generate_table(number)
+        print("---------------------------")
+
+
+def main():
+    # Part A: Single Multiplication Table
+    number = int(input("Enter a number for multiplication table: "))
+
+    if number <= 0:
+        print("Error: Number must be a positive integer.")
+        return
+
+    generate_table(number)
+
+    # Part B: Tables from 1 to N
+    n = int(input("\nEnter N to generate tables from 1 to N: "))
+
+    if n <= 0:
+        print("Error: N must be a positive integer.")
+        return
+
+    generate_tables(n)
+
+
+# Run the program
+main()
