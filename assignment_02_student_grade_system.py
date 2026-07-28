@@ -42,6 +42,46 @@
 
 #
 # =============================================================================
-# YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
+def get_grade(score):
+    """
+    Determine the letter grade based on a student's score.
+    
+    Args:
+        score: An integer representing the student's score
+        
+    Returns:
+        A letter grade (A, B, C, D, F) if score is valid (0-100),
+        None if score is invalid
+    """
+    # Validate that the score is within the range 0-100
+    if score < 0 or score > 100:
+        return None
+    
+    # Determine the grade based on the score
+    if score >= 80:
+        return 'A'
+    elif score >= 70:
+        return 'B'
+    elif score >= 60:
+        return 'C'
+    elif score >= 50:
+        return 'D'
+    else:
+        return 'F'
+
+
+# Main block
+if __name__ == "__main__":
+    try:
+        score = int(input("Enter student score (0-100): "))
+        grade = get_grade(score)
+        
+        if grade is None:
+            print("Error: Score must be between 0 and 100.")
+        else:
+            print(f"Grade: {grade}")
+    
+    except ValueError:
+        print("Error: Please enter a valid integer.")
 # =============================================================================
 

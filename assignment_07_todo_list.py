@@ -76,6 +76,111 @@
 
 #
 # =============================================================================
-# YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
+def add_task(tasks):
+    """
+    Add a new task to the to-do list.
+    
+    Args:
+        tasks: The list of tasks
+    """
+    task = input("Enter task: ").strip()
+    
+    # Validate that the task is not empty
+    if not task:
+        print("Error: Task cannot be empty.")
+        return
+    
+    tasks.append(task)
+    print(f"Task added: \"{task}\"")
+
+
+def view_tasks(tasks):
+    """
+    Display all tasks in the to-do list.
+    
+    Args:
+        tasks: The list of tasks
+    """
+    if len(tasks) == 0:
+        print("Your to-do list is empty.")
+    else:
+        print("\nYour Tasks:")
+        for i in range(len(tasks)):
+            print(f"{i + 1}. {tasks[i]}")
+        print()
+
+
+def delete_task(tasks):
+    """
+    Delete a task from the to-do list.
+    
+    Args:
+        tasks: The list of tasks
+    """
+    if len(tasks) == 0:
+        print("Your to-do list is empty. Nothing to delete.")
+        return
+    
+    # Display the tasks
+    view_tasks(tasks)
+    
+    try:
+        task_number = int(input("Enter task number to delete: "))
+        
+        # Validate the task number
+        if task_number < 1 or task_number > len(tasks):
+            print(f"Error: Task number must be between 1 and {len(tasks)}.")
+            return
+        
+        # Delete the task (convert to 0-based index)
+        removed_task = tasks.pop(task_number - 1)
+        print(f"Task \"{removed_task}\" has been removed.")
+    
+    except ValueError:
+        print("Error: Please enter a valid task number.")
+
+
+def display_menu():
+    """
+    Display the main menu and return the user's choice.
+    
+    Returns:
+        The user's choice as a string
+    """
+    print("\n" + "="*28)
+    print("     TO-DO LIST MENU")
+    print("="*28)
+    print("1. Add task")
+    print("2. View tasks")
+    print("3. Delete task")
+    print("4. Quit")
+    print("="*28)
+    
+    choice = input("Enter your choice (1-4): ").strip()
+    return choice
+
+
+# Main block
+if __name__ == "__main__":
+    tasks = []
+    
+    while True:
+        choice = display_menu()
+        
+        if choice == '1':
+            add_task(tasks)
+        
+        elif choice == '2':
+            view_tasks(tasks)
+        
+        elif choice == '3':
+            delete_task(tasks)
+        
+        elif choice == '4':
+            print("Goodbye!")
+            break
+        
+        else:
+            print("Error: Invalid choice. Please enter 1, 2, 3, or 4.")
 # =============================================================================
 
