@@ -52,6 +52,98 @@
 
 #
 # =============================================================================
-# YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
+def print_single_table(n):
+    """
+    Print the multiplication table for a single number (1 to 12).
+    
+    Args:
+        n: The number for which to generate the multiplication table
+        
+    Returns:
+        True if successful, False if invalid input
+    """
+    # Validate that n is a positive integer
+    if n <= 0:
+        print("Error: Please enter a positive integer.")
+        return False
+    
+    # Print the header
+    print(f"\nMultiplication Table for {n}:")
+    
+    # Generate and print the table using a loop
+    for i in range(1, 13):
+        product = n * i
+        print(f"{n}  x  {i:2d}  =  {product:3d}")
+    
+    return True
+
+
+def print_multiple_tables(n):
+    """
+    Print multiplication tables for all numbers from 1 to N.
+    
+    Args:
+        n: The maximum number for which to generate tables
+        
+    Returns:
+        True if successful, False if invalid input
+    """
+    # Validate that n is a positive integer
+    if n <= 0:
+        print("Error: Please enter a positive integer.")
+        return False
+    
+    # Generate tables for each number from 1 to n
+    for num in range(1, n + 1):
+        # Print the header
+        print(f"\nMultiplication Table for {num}:")
+        
+        # Generate and print the table using a loop
+        for i in range(1, 13):
+            product = num * i
+            print(f"{num}  x  {i:2d}  =  {product:3d}")
+        
+        # Print separator between tables (except after the last one)
+        if num < n:
+            print("-" * 27)
+    
+    return True
+
+
+# Main block
+if __name__ == "__main__":
+    while True:
+        print("\n" + "="*50)
+        print("MULTIPLICATION TABLE GENERATOR")
+        print("="*50)
+        print("1. Single Multiplication Table")
+        print("2. Multiple Multiplication Tables (1 to N)")
+        print("3. Exit")
+        print("="*50)
+        
+        choice = input("Choose an operation (1-3): ").strip()
+        
+        if choice == '1':
+            # Part A: Single table
+            print("\n--- SINGLE MULTIPLICATION TABLE ---")
+            try:
+                n = int(input("Enter a number: "))
+                print_single_table(n)
+            except ValueError:
+                print("Error: Please enter a valid integer.")
+        
+        elif choice == '2':
+            # Part B: Multiple tables
+            print("\n--- MULTIPLE MULTIPLICATION TABLES ---")
+            try:
+                n = int(input("Enter the maximum number: "))
+                print_multiple_tables(n)
+            except ValueError:
+                print("Error: Please enter a valid integer.")
+        
+        elif choice == '3':
+            print("Goodbye!")
+            break
+
 # =============================================================================
 

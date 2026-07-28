@@ -65,6 +65,196 @@
 
 #
 # =============================================================================
-# YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
+def add(a, b):
+    """
+    Add two numbers.
+    
+    Args:
+        a: First number
+        b: Second number
+        
+    Returns:
+        The sum of a and b
+    """
+    return a + b
+
+
+def subtract(a, b):
+    """
+    Subtract two numbers.
+    
+    Args:
+        a: First number
+        b: Second number
+        
+    Returns:
+        The difference of a and b
+    """
+    return a - b
+
+
+def multiply(a, b):
+    """
+    Multiply two numbers.
+    
+    Args:
+        a: First number
+        b: Second number
+        
+    Returns:
+        The product of a and b
+    """
+    return a * b
+
+
+def divide(a, b):
+    """
+    Divide two numbers.
+    
+    Args:
+        a: First number (dividend)
+        b: Second number (divisor)
+        
+    Returns:
+        The quotient of a and b rounded to 2 decimal places,
+        or None if division by zero is attempted
+    """
+    if b == 0:
+        print("Error: Cannot divide by zero.")
+        return None
+    
+    return round(a / b, 2)
+
+
+def modulus(a, b):
+    """
+    Calculate the remainder of division.
+    
+    Args:
+        a: First number
+        b: Second number
+        
+    Returns:
+        The remainder of a divided by b,
+        or None if b is zero
+    """
+    if b == 0:
+        print("Error: Cannot calculate modulus with zero.")
+        return None
+    
+    return a % b
+
+
+def exponentiate(a, b):
+    """
+    Raise a number to a power.
+    
+    Args:
+        a: Base number
+        b: Exponent
+        
+    Returns:
+        a raised to the power of b
+    """
+    return a ** b
+
+
+def get_numbers():
+    """
+    Get two numbers from the user.
+    
+    Returns:
+        A tuple of (num1, num2) if both are valid floats,
+        or (None, None) if there's an error
+    """
+    try:
+        num1 = float(input("Enter first number : "))
+        num2 = float(input("Enter second number: "))
+        return num1, num2
+    
+    except ValueError:
+        print("Error: Please enter valid numbers.")
+        return None, None
+
+
+def display_menu():
+    """
+    Display the calculator menu and return the user's choice.
+    
+    Returns:
+        The user's choice as a string
+    """
+    print("\n" + "="*28)
+    print("     SIMPLE CALCULATOR")
+    print("="*28)
+    print("1. Addition")
+    print("2. Subtraction")
+    print("3. Multiplication")
+    print("4. Division")
+    print("5. Modulus")
+    print("6. Exponentiation")
+    print("7. Quit")
+    print("="*28)
+    
+    choice = input("Select an operation (1-7): ").strip()
+    return choice
+
+
+# Main block
+if __name__ == "__main__":
+    while True:
+        choice = display_menu()
+        
+        if choice == '1':
+            # Addition
+            num1, num2 = get_numbers()
+            if num1 is not None and num2 is not None:
+                result = add(num1, num2)
+                print(f"Result: {num1} + {num2} = {result}")
+        
+        elif choice == '2':
+            # Subtraction
+            num1, num2 = get_numbers()
+            if num1 is not None and num2 is not None:
+                result = subtract(num1, num2)
+                print(f"Result: {num1} - {num2} = {result}")
+        
+        elif choice == '3':
+            # Multiplication
+            num1, num2 = get_numbers()
+            if num1 is not None and num2 is not None:
+                result = multiply(num1, num2)
+                print(f"Result: {num1} * {num2} = {result}")
+        
+        elif choice == '4':
+            # Division
+            num1, num2 = get_numbers()
+            if num1 is not None and num2 is not None:
+                result = divide(num1, num2)
+                if result is not None:
+                    print(f"Result: {num1} / {num2} = {result}")
+        
+        elif choice == '5':
+            # Modulus
+            num1, num2 = get_numbers()
+            if num1 is not None and num2 is not None:
+                result = modulus(num1, num2)
+                if result is not None:
+                    print(f"Result: {num1} % {num2} = {result}")
+        
+        elif choice == '6':
+            # Exponentiation
+            num1, num2 = get_numbers()
+            if num1 is not None and num2 is not None:
+                result = exponentiate(num1, num2)
+                print(f"Result: {num1} ** {num2} = {result}")
+        
+        elif choice == '7':
+            # Quit
+            print("Goodbye!")
+            break
+        
+        else:
+            print("Error: Invalid choice. Please enter 1, 2, 3, 4, 5, 6, or 7.")
 # =============================================================================
 

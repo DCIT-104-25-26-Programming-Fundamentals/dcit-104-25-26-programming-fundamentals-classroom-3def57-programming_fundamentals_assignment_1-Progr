@@ -87,6 +87,188 @@
 #
 
 # =============================================================================
-# YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
+def add_student(students):
+    """
+    Add a new student record to the system.
+    
+    Args:
+        students: The list of student records (dictionaries)
+    """
+    name = input("Student name: ").strip()
+    
+    # Validate that the name is not empty
+    if not name:
+        print("Error: Student name cannot be empty.")
+        return
+    
+    try:
+        student_id = int(input("Student ID: "))
+        
+        # Check if ID already exists
+        for student in students:
+            if student["id"] == student_id:
+                print(f"Error: A student with ID {student_id} already exists.")
+                return
+        
+        # Get the number of scores
+        num_scores = int(input("How many scores? "))
+        
+        if num_scores < 0:
+            print("Error: Number of scores cannot be negative.")
+            return
+        
+        # Collect scores
+        scores = []
+        for i in range(1, num_scores + 1):
+            try:
+                score = float(input(f"Enter score {i}: "))
+                
+                # Validate score is in reasonable range (0-100)
+                if score < 0 or score > 100:
+                    print("Warning: Score should be between 0 and 100.")
+                
+                scores.append(score)
+            
+            except ValueError:
+                print("Error: Please enter a valid score.")
+                return
+        
+        # Create student record
+        student = {
+            "name": name,
+            "id": student_id,
+            "scores": scores
+        }
+        
+        students.append(student)
+        print(f"Student \"{name}\" added successfully.")
+    
+    except ValueError:
+        print("Error: Please enter a valid ID and number of scores.")
+
+
+def calculate_average(scores):
+    """
+    Calculate the average of a list of scores.
+    
+    Args:
+        scores: A list of scores
+        
+    Returns:
+        The average rounded to 2 decimal places
+    """
+    if len(scores) == 0:
+        return 0.0
+    
+    total = 0
+    for score in scores:
+        total += score
+    
+    average = total / len(scores)
+    return round(average, 2)
+
+
+def display_all_students(students):
+    """
+    Display all student records in a formatted table.
+    
+    Args:
+        students: The list of student records
+    """
+    if len(students) == 0:
+        print("No students in the system yet.")
+        return
+    
+    # Print header
+    print("\n" + "-" * 60)
+    print(f"{'Name':<20} {'ID':<12} {'Scores':<20} {'Average':<8}")
+    print("-" * 60)
+    
+    # Print each student
+    for student in students:
+        name = student["name"]
+        student_id = student["id"]
+        scores = student["scores"]
+        average = calculate_average(scores)
+        
+        # Format scores as comma-separated string
+        scores_str = ", ".join(map(str, scores))
+        
+        print(f"{name:<20} {student_id:<12} {scores_str:<20} {average:<8.2f}")
+    
+    print("-" * 60 + "\n")
+
+
+def find_student_average(students):
+    """
+    Find a student by ID and display their average score.
+    
+    Args:
+        students: The list of student records
+    """
+    if len(students) == 0:
+        print("No students in the system yet.")
+        return
+    
+    try:
+        student_id = int(input("Enter student ID: "))
+        
+        # Search for the student
+        for student in students:
+            if student["id"] == student_id:
+                name = student["name"]
+                average = calculate_average(student["scores"])
+                print(f"{name}'s average score: {average:.2f}")
+                return
+        
+        # Student not found
+        print(f"Error: No student found with ID {student_id}.")
+    
+    except ValueError:
+        print("Error: Please enter a valid student ID.")
+
+
+def display_menu():
+    """
+    Display the main menu and return the user's choice.
+    
+    Returns:
+        The user's choice as a string
+    """
+    print("\n" + "="*40)
+    print("   STUDENT RECORD SYSTEM MENU")
+    print("="*40)
+    print("1. Add student")
+    print("2. Display all students")
+    print("3. Calculate average score")
+    print("4. Quit")
+    print("="*40)
+    
+    choice = input("Enter your choice (1-4): ").strip()
+    return choice
+
+
+# Main block
+if __name__ == "__main__":
+    students = []
+    
+    while True:
+        choice = display_menu()
+        
+        if choice == '1':
+            add_student(students)
+        
+        elif choice == '2':
+            display_all_students(students)
+        
+        elif choice == '3':
+            find_student_average(students)
+        
+        elif choice == '4':
+            print("Goodbye!")
+            break
+        
+        else:
+            print("Error: Invalid choice. Please enter 1, 2, 3, or 4.")
 # =============================================================================
 

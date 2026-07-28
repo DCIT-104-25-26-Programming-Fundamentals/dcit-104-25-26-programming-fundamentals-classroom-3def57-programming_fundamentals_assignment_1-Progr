@@ -32,6 +32,47 @@
 #
 
 # =============================================================================
-# YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
+def is_prime(n):
+    """
+    Check whether a number is prime.
+    
+    Args:
+        n: An integer to check
+        
+    Returns:
+        True if n is prime, False otherwise
+    """
+    # Numbers less than 2 are not prime
+    if n < 2:
+        return False
+    
+    # 2 is the only even prime number
+    if n == 2:
+        return True
+    
+    # All other even numbers are not prime
+    if n % 2 == 0:
+        return False
+    
+    # Check for odd divisors up to the square root of n
+    # If n has a divisor greater than sqrt(n), it must also have
+    # a corresponding divisor less than sqrt(n)
+    i = 3
+    while i * i <= n:
+        if n % i == 0:
+            return False
+        i += 2
+    
+    return True
+
+
+# Main block
+if __name__ == "__main__":
+    num = int(input("Enter a number: "))
+    
+    if is_prime(num):
+        print(f"{num} is a prime number.")
+    else:
+        print(f"{num} is NOT a prime number.")
 # =============================================================================
 
