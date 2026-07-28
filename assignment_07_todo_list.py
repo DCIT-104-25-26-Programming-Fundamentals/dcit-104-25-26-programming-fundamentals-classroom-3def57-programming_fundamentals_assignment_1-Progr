@@ -79,3 +79,80 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+def display_menu():
+    #Prints the main menu interface to the console.
+    print("\n============================")
+    print("     TO-DO LIST MENU")
+    print("============================")
+    print("1. Add task")
+    print("2. View tasks")
+    print("3. Delete task")
+    print("4. Quit")
+
+
+def add_task(todo_list):
+    #Prompts user for a task and adds it to the list.
+    task = input("Enter task: ").strip()
+    if task:
+        todo_list.append(task)
+        print(f'Task added: "{task}"')
+    else:
+        print("Error: Task description cannot be empty!")
+
+
+def view_tasks(todo_list):
+    #Displays all tasks in the list with their corresponding numbers.
+    if not todo_list:
+        print("Your to-do list is currently empty!")
+        return
+
+    print("Your Tasks:")
+    for index, task in enumerate(todo_list, start=1):
+        print(f"{index}. {task}")
+
+
+def delete_task(todo_list):
+    #Prompts user for a task number and removes it from the list.
+    if not todo_list:
+        print("No tasks available to delete.")
+        return
+
+    view_tasks(todo_list)
+    
+    try:
+        choice = int(input("Enter task number to delete: "))
+        # Convert 1-based index to 0-based index
+        if 1 <= choice <= len(todo_list):
+            removed_task = todo_list.pop(choice - 1)
+            print(f'Task "{removed_task}" has been removed.')
+        else:
+            print("Error: Invalid task number. No task was deleted.")
+    except ValueError:
+        print("Error: Please enter a valid number.")
+
+
+def main():
+    #Main application loop controlling program execution.
+    tasks = []
+    
+    while True:
+        display_menu()
+        choice = input("Enter your choice (1-4): ").strip()
+        print() # Adds a clean newline for spacing
+        
+        if choice == "1":
+            add_task(tasks)
+        elif choice == "2":
+            view_tasks(tasks)
+        elif choice == "3":
+            delete_task(tasks)
+        elif choice == "4":
+            print("Goodbye!")
+            break
+        else:
+            print("Invalid choice! Please enter a number between 1 and 4.")
+
+
+# Run the program
+if __name__ == "__main__":
+    main()
