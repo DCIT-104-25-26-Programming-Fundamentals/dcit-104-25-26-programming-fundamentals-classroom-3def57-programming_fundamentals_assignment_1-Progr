@@ -49,3 +49,56 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+
+def print_fibonacci(n):
+    if n <= 0:
+        print("Error: Number of terms must be greater than 0.")
+        return
+
+    a = 0
+    b = 1
+
+    print("Fibonacci sequence:", end=" ")
+
+    for i in range(n):
+        print(a, end=" ")
+        c = a + b
+        a = b
+        b = c
+
+    print()
+
+
+# Part B: Check if a number is in the Fibonacci sequence
+def is_fibonacci(number):
+    if number < 0:
+        return False
+
+    a = 0
+    b = 1
+
+    while a < number:
+        c = a + b
+        a = b
+        b = c
+
+    return a == number
+
+
+
+def main():
+    # Part A
+    n = int(input("How many terms? "))
+    print_fibonacci(n)
+
+    # Part B
+    number = int(input("Enter a number to check: "))
+
+    if is_fibonacci(number):
+        print(f"{number} is a Fibonacci number.")
+    else:
+        print(f"{number} is NOT a Fibonacci number.")
+
+
+
+main()
