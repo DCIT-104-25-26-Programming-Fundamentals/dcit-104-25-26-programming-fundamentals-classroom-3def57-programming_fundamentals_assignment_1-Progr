@@ -45,16 +45,17 @@
 #for i in range(2,x):
 
 #Prime Checker function
-
 def is_prime(x):
-    if x < 2:
+    #numbers less than 2 are ignored as they cannot be prime numbers.
+    if x < 2: 
         print(f"{x} cannot be a prime number.")
         return
     else:
+        # numbers not passing the condition are checked with prime number condition.
         for i in range(2,x):
           if x % i ==0:
             return f"{x} is NOT a prime number."
-        return f"{x} is prime number"
+        return f"{x} is prime number." # numbers that do not satisfy above conditions are thus prime numbers.
         
 
 
