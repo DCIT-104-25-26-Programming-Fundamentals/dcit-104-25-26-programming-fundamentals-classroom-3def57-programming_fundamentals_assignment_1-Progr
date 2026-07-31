@@ -35,3 +35,42 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+
+
+
+
+
+
+
+def is_prime(number):
+    """
+    Checks if a number is prime.
+    Returns True if prime, False otherwise.
+    """
+    # Prime numbers must be strictly greater than 1
+    if number < 2:
+        return False
+    
+    # Check for divisors from 2 up to the square root of number
+    for i in range(2, int(number ** 0.5) + 1):
+        if number % i == 0:
+            return False  # Found a divisor, so it's not prime
+            
+    return True  # No divisors found, so it is prime
+
+
+# Main execution block
+def main():
+    try:
+        user_input = int(input("Enter a number: "))
+        
+        if is_prime(user_input):
+            print(f"{user_input} is a prime number.")
+        else:
+            print(f"{user_input} is NOT a prime number.")
+            
+    except ValueError:
+        print("Please enter a valid integer.")
+
+if __name__ == "__main__":
+    main()
