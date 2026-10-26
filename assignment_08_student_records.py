@@ -89,4 +89,61 @@
 # =============================================================================
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
+def show_menu():
+    print("===================================")
+    print("   STUDENT RECORD MANAGEMENT SYSTEM ")
+    print("===================================")
+    print("1. Add Student Record")
+    print("2. Display All Student Records")
+    print("3. Calculate Average Score")
+    print("4. Exit")
 
+def add_student(students):
+    name = input("Enter student name: ").strip()
+    try:
+        score = float(input("Enter student score: "))
+        if 0 <= score <= 100:
+            students.append({"name": name, "score": score})
+            print(f"Record added for {name} with score {score}.")
+        else:
+            print("Error: Score must be between 0 and 100.")
+    except ValueError:
+        print("Error: Please enter a valid numerical score.")
+
+def display_students(students):
+    if not students:
+        print("No student records found.")
+    else:
+        print("\nStudent Records:")
+        for idx, student in enumerate(students, start=1):
+            print(f"{idx}. Name: {student['name']} | Score: {student['score']}")
+
+def calculate_average(students):
+    if not students:
+        print("No records available to calculate average.")
+        return
+    total = sum(student['score'] for student in students)
+    avg = total / len(students)
+    print(f"Class Average Score: {avg:.2f}")
+
+def main():
+    students = []
+    while True:
+        show_menu()
+        choice = input("Enter choice (1-4): ").strip()
+        
+        if choice == '1':
+            add_student(students)
+        elif choice == '2':
+            display_students(students)
+        elif choice == '3':
+            calculate_average(students)
+        elif choice == '4':
+            print("Exiting Student Record Management System. Goodbye!")
+            break
+        else:
+            print("Error: Invalid option. Please select 1, 2, 3, or 4.")
+        print()
+
+if __name__ == "__main__":
+    main()
