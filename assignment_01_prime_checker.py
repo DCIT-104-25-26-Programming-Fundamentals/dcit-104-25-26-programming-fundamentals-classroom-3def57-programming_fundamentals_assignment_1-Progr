@@ -35,3 +35,28 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+# Name: Isabella Naa Dedei Godson-Amamoo
+# ID: 22488850
+# Department: Computer Science
+# Date: 26th June,2026
+# Assignment One 
+
+
+#Prime_checker
+def prime_checker(number):
+    if number<2:
+       print(f"{number} is not Prime")
+    elif number>=2:
+        for i in range(2, number):
+            if (number%i)==0:
+                print(i)
+                print(f"{number} is not Prime")
+                break
+        else:
+            print(f"{number} is Prime")
+
+prime_checker(7)
+prime_checker(9)
+prime_checker(2)
+prime_checker(50)
+prime_checker(10)
