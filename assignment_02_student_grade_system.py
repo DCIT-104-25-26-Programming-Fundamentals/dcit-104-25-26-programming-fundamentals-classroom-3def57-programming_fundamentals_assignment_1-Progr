@@ -45,3 +45,28 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+# Name: Isabella Naa Dedei Godson-Amamoo
+# ID: 22488850
+# Department: Computer Science
+# Date: 26th July,2026
+# Assignment Two
+
+
+# Create get_grade 
+def get_grade(grade):
+    if grade>=80 and grade<=100:
+        print("Grade: A")
+    elif grade>=70 and grade<=79:
+        print("Grade: B")
+    elif grade>=60 and grade<=69:
+        print("Grade: C")
+    elif grade>=50 and grade<=59:
+        print("Grade: D")
+    else:
+         print("Grade: F")
+
+get_grade(100)
+get_grade(50)
+get_grade(55)
+get_grade(65)
+get_grade(79)
