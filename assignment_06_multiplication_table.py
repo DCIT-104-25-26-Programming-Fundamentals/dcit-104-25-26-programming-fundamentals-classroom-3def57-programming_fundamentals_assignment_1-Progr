@@ -55,3 +55,37 @@
 # YOUR CODE BELOW — remove the # symbols from the scaffold and fill it in
 # =============================================================================
 
+# Name: Isabella Naa Dedei Godson-Amamoo
+# ID: 22488850
+# Department: Computer Science
+# Dalente: 26th June,2026
+# Assignment Six
+
+def single_table(number):
+    print(f"Multiplication Table for {number}:")
+
+    for i in range(1, 13):
+        print(f"{number} x {i} = {number * i}")
+
+
+def tables_to_n(n):
+    for number in range(1, n + 1):
+        print(f"Multiplication Table for {number}:")
+
+        for i in range(1, 13):
+            print(f"{number} x {i} = {number * i}")
+
+
+num = int(input("Enter a number: "))
+
+if num <= 0:
+    print("Error: Number must be a positive integer.")
+else:
+    single_table(num)
+
+n = int(input("\nEnter a number N: "))
+
+if n <= 0:
+    print("Error: N must be a positive integer.")
+else:
+    tables_to_n(n)
